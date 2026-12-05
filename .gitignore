@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.playwright-mcp/
+~$*.xlsx
+tests/e2e/node_modules/
+tests/e2e/.out/
+tests/e2e/package-lock.json
+.DS_Store
+XL Zip.zip

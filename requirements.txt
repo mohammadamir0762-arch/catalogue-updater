@@ -1,0 +1,5 @@
+openpyxl>=3.1
+rapidfuzz>=3.0
+tomli>=2.0; python_version < "3.11"
+# optional: only needed for genuine old-format .xls files
+# xlrd>=2.0

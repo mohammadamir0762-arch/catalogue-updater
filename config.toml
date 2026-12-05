@@ -1,0 +1,143 @@
+# =====================================================================
+#  catalog_sync - configuration
+#  Everything that may change between suppliers or catalogues lives here,
+#  so the tool can be reused without touching the Python code.
+# =====================================================================
+
+[matching]
+auto_accept_score         = 85    # score (0-100) needed to update a product automatically
+review_score              = 60    # between review_score and auto_accept_score -> Manual Review
+min_margin                = 8     # best product must beat the next *different* product by this many points
+token_similarity          = 85    # how alike two words must be to count as the same word (typos)
+compact_similarity        = 95    # "cauli flower" vs "cauliflower": names compared with spaces removed
+descriptor_weight         = 0.5   # words in brackets / after " - " count half, e.g. "(For Curry) - Natural"
+low_weight_multiplier     = 0.4   # weight of generic words listed in [vocabulary].low_weight_words
+category_conflict_penalty = 15    # e.g. farmer "Vegetables" vs catalogue "Ready to Eat"
+form_word_penalty         = 10    # candidate is a different product form (drink, powder, flower ...)
+max_form_penalty          = 20
+pack_size_tolerance       = 0.10  # a 250 g farmer pack matches a 225-275 g catalogue variant
+top_candidates            = 3     # candidates shown per farmer row in the report
+
+[update]
+# "packs": Stock += Delivered Qty / Pack Size  (number of sellable packs, e.g. 2 kg / 0.25 kg = 8 packs)
+# "raw"  : Stock += Delivered Qty as written in the farmer file
+stock_mode                 = "packs"
+max_price_change_pct       = 50     # larger price jumps go to Manual Review (0 = switch the check off)
+allow_sale_price_above_mrp = false
+highlight_changes          = true   # colour the changed cells in the updated product file
+highlight_color            = "FFF2CC"
+
+[output]
+updated_suffix   = " - Updated"
+report_name      = "Update Report.xlsx"
+review_csv_name  = "review_decisions.csv"
+
+# ---------------------------------------------------------------------
+#  Column names. Matching ignores case, spaces, punctuation and word
+#  order ("Qty Delivered" = "Delivered Qnty"), and tolerates small
+#  spelling differences.
+# ---------------------------------------------------------------------
+[columns.catalogue]
+name        = ["parent_product_name", "product name", "product", "item name", "name", "title"]
+variant     = ["child_product_name", "variant", "variant name"]
+product_id  = ["product_id", "product id", "id"]
+item_code   = ["item_code", "item code", "sku", "code"]
+sale_price  = ["price", "sale price", "selling price", "sp"]
+mrp         = ["mrp_price", "mrp", "max retail price"]
+stock       = ["stock", "stock quantity", "stock qty", "inventory", "qty in stock"]
+quantity    = ["quantity", "pack quantity", "size", "weight"]
+unit        = ["unit", "uom", "unit of measure"]
+category    = ["category"]
+subcategory = ["sub-category", "subcategory", "sub category"]
+
+[columns.farmer]
+name          = ["product name", "product", "item name", "item", "name"]
+category      = ["product category", "category"]
+ordered       = ["ordered quantity", "ordered qty", "ordered qnty", "order qty"]
+delivered     = ["delivered qnty", "delivered qty", "delivered quantity", "received qty", "received quantity", "delivered"]
+unit          = ["unit", "uom"]
+cost_price    = ["cost price", "cp", "purchase price", "cost"]
+pack_size     = ["pack size", "pack qty", "pack"]
+count_of_pack = ["count of pack", "count of packs", "no of packs", "packs"]
+sale_price    = ["sale price", "selling price", "sp"]
+mrp           = ["mrp", "mrp price", "max retail price"]
+
+[required_columns]
+catalogue = ["name", "sale_price", "mrp", "stock"]
+farmer    = ["name", "delivered", "sale_price", "mrp"]
+
+# ---------------------------------------------------------------------
+#  Synonyms: canonical name = [other names]. Applied to BOTH files before
+#  matching, so "Palak" finds "Spinach" and "Shimla Mirch" finds "Capsicum".
+# ---------------------------------------------------------------------
+[synonyms]
+spinach         = ["palak", "paalak"]
+cauliflower     = ["phool gobi", "phool gobhi", "phul gobi", "phul gobhi", "phoolgobi", "gobi", "gobhi", "cauli flower"]
+cabbage         = ["patta gobi", "patta gobhi", "band gobi", "bandh gobi", "band gobhi", "bandgobi"]
+mint            = ["pudina", "pudhina", "podina"]
+coriander       = ["dhaniya", "dhania", "kothimbir", "cilantro"]
+fenugreek       = ["methi"]
+beetroot        = ["beet root", "beet", "chukandar", "chukander"]
+banana          = ["kela", "kele"]
+"raw banana"    = ["kacha kela", "kachha kela", "kaccha kela", "kachcha kela", "plantain", "green banana", "vazhakkai"]
+papaya          = ["papita", "papeeta"]
+capsicum        = ["shimla mirch", "bell pepper", "bellpepper", "sweet pepper"]
+tomato          = ["tamatar", "tamator"]
+potato          = ["aloo", "aalu", "alu", "batata"]
+onion           = ["pyaz", "pyaaz", "kanda"]
+garlic          = ["lahsun", "lehsun", "lasun"]
+ginger          = ["adrak"]
+brinjal         = ["baingan", "eggplant", "aubergine"]
+okra            = ["bhindi", "ladies finger", "lady finger", "ladyfinger"]
+"bottle gourd"  = ["lauki", "dudhi", "ghiya"]
+"ridge gourd"   = ["turai", "torai", "jhingi"]
+"bitter gourd"  = ["karela"]
+carrot          = ["gajar"]
+radish          = ["mooli", "muli"]
+cucumber        = ["kheera", "khira"]
+pumpkin         = ["kaddu", "kaddoo"]
+"sweet potato"  = ["shakarkandi", "shakarkand"]
+colocasia       = ["arbi", "arvi", "taro"]
+lettuce         = ["salad patta"]
+"green chilli"  = ["hari mirch", "green chili", "green chilly"]
+lemon           = ["nimbu", "nimboo"]
+guava           = ["amrood", "amrud"]
+sapota          = ["chikoo", "chiku", "sapodilla"]
+pomegranate     = ["anar", "anaar"]
+watermelon      = ["tarbooz", "tarbuj", "water melon"]
+muskmelon       = ["kharbuja", "kharbooja", "musk melon"]
+"custard apple" = ["sitaphal", "sharifa"]
+mango           = ["aam"]
+milk            = ["doodh", "dudh"]
+grape           = ["angoor", "angur"]
+
+[vocabulary]
+# Ignored words: they describe quality or delivery, not the product itself.
+stopwords = [
+  "natural", "naturally", "organic", "organically", "fresh", "freshly", "desi", "native", "local",
+  "pure", "premium", "homemade", "home", "made", "traditional", "special", "quality", "best", "new",
+  "grade", "weekly", "daily", "mon", "tue", "tues", "wed", "thu", "thur", "fri", "sat", "sun", "day",
+  "after", "delivery", "offer", "rs", "inr", "refund", "glass", "jar", "return", "returned", "pre",
+  "order", "till", "night", "approx", "approximately", "grown", "ripen", "ripened", "the", "and",
+  "of", "for", "with", "from", "in", "on", "an", "by", "per", "only", "kg", "gm", "gms", "ml",
+  "ltr", "pc", "pcs", "nos",
+]
+# Generic words that count less than the real product name.
+low_weight_words = ["leaf", "whole", "small", "medium", "large", "big", "long", "round", "bunch",
+                    "bundle", "piece", "size", "pack", "box", "combo"]
+# If a catalogue name contains one of these and the farmer name does not,
+# it is probably a different product (e.g. "Beetroot" vs "Beetroot Kanji Drink").
+form_words = ["drink", "juice", "powder", "pickle", "achar", "oil", "soap", "candy", "laddoo",
+              "ladoo", "laddu", "chikki", "papad", "flour", "atta", "seed", "stem", "flower",
+              "kanji", "podi", "jam", "sauce", "chip", "batter", "dried", "paste", "syrup",
+              "murabba", "halwa", "barfi", "burfi", "peda", "cake", "sapling", "leaf", "dry"]
+
+# Category families: the first family whose keyword starts a word in
+# "Category + Sub-category" wins. Different families = category penalty.
+[category_families]
+grocery       = ["grocer", "grain", "pulse", "flour", "spice", "masala", "oil", "rice", "millet", "daal", "dal", "sweetener"]
+dairy         = ["dairy", "milk", "paneer", "ghee", "curd", "butter"]
+ready         = ["ready", "snack", "drink", "pickle"]
+personal_care = ["personal", "soap", "cosmetic"]
+puja          = ["puja", "prayer", "samagri"]
+produce       = ["veg", "fruit", "leaf", "leafy", "salad", "herb", "green", "mango"]

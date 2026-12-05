@@ -1,0 +1,12 @@
+{
+  "name": "catalog-sync-e2e",
+  "private": true,
+  "description": "End-user checks of the Catalogue Updater web app in a real browser",
+  "scripts": {
+    "check": "node evaluate.js"
+  },
+  "devDependencies": {
+    "axe-core": "^4.11.0",
+    "playwright-core": "^1.57.0"
+  }
+}

@@ -1,0 +1,6 @@
+﻿farmer_product_name,action,item_code,product_id,note,farmer_row
+"Cauliflower, 1 pc",,,,Unmatched / new: no similar product in the catalogue,
+Lettuce Green,,,,"Unmatched / new: no close match (closest: 'Green Grapes - Natural', score 44)",
+Mint Leaves,,,,"Unmatched / new: no close match (closest: 'Mango Leaves (Puja) (OFFER 1 rs)', score 28)",
+Beetroot Ooty,,,,"Unmatched / new: no close match (closest: 'Snack Cucumber - Natural (From Ooty)', score 25)",
+Rose Apple,,,,"Manual review: no variant with the farmer's pack size 250 g; catalogue has: 500 g (row 68), 1 kg (row 69)",
